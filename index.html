@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>김가현 — HRD 연구원 & 조직개발 전문가</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;400;500&family=DM+Serif+Display:ital@0;1&family=Lato:wght@300;400&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:   #faf9f6;
+      --white:   #ffffff;
+      --ink:     #1a1a1a;
+      --ink-mid: #3d3d3d;
+      --ink-lt:  #6b6b6b;
+      --rule:    #e2ddd7;
+      --accent:  #2e6b5e;      /* deep teal – calm, scholarly */
+      --accent2: #7da59c;      /* muted sage */
+      --accent-bg: #edf4f2;
+      --tag-bg:  #f0f5f3;
+      --radius:  4px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Noto Sans KR', sans-serif;
+      font-weight: 300;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── NAV ─────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(250,249,246,.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--rule);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw;
+      height: 62px;
+    }
+    .nav-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.1rem;
+      letter-spacing: .02em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-size: .8rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--ink-lt);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* hamburger */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .hamburger span { display: block; width: 22px; height: 1.5px; background: var(--ink); transition: .3s; }
+
+    /* mobile nav */
+    .mobile-menu {
+      display: none; position: fixed; top: 62px; left: 0; right: 0; z-index: 99;
+      background: var(--white); border-bottom: 1px solid var(--rule);
+      padding: 1.5rem 5vw; flex-direction: column; gap: 1rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-mid); text-decoration: none; }
+
+    /* ─── HERO ────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 100px 5vw 60px;
+      gap: 4rem;
+    }
+    .hero-text { max-width: 560px; }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: .7rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--accent2);
+      padding: 4px 12px;
+      border-radius: 40px;
+      margin-bottom: 1.8rem;
+      animation: fadeUp .7s ease both;
+    }
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.4rem, 4vw, 4rem);
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 1.4rem;
+      animation: fadeUp .7s .1s ease both;
+    }
+    .hero h1 em { font-style: italic; color: var(--accent); }
+    .hero-sub {
+      font-size: 1rem;
+      color: var(--ink-mid);
+      line-height: 1.85;
+      margin-bottom: 2.4rem;
+      animation: fadeUp .7s .2s ease both;
+    }
+    .hero-cta-row {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      animation: fadeUp .7s .3s ease both;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      font-size: .8rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      border-radius: var(--radius);
+      text-decoration: none;
+      transition: all .2s;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #fff; border: 1px solid var(--accent); }
+    .btn-primary:hover { background: #235449; }
+    .btn-outline { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+    .btn-outline:hover { background: var(--accent-bg); }
+
+    /* hero visual */
+    .hero-visual {
+      display: flex; align-items: center; justify-content: center;
+      animation: fadeIn 1s .4s ease both;
+    }
+    .hero-card {
+      position: relative;
+      width: 100%; max-width: 420px;
+      background: var(--white);
+      border-radius: 12px;
+      border: 1px solid var(--rule);
+      padding: 2.5rem 2rem;
+      box-shadow: 0 8px 40px rgba(0,0,0,.06);
+    }
+    .hero-card::before {
+      content: '';
+      position: absolute; top: -1px; left: 2rem; right: 2rem; height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 0 0 4px 4px;
+    }
+    .profile-img-wrap {
+      width: 88px; height: 88px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--accent-bg);
+      margin: 0 auto 1.2rem;
+      background: var(--accent-bg);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .profile-initials {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.8rem;
+      color: var(--accent);
+    }
+    .hcard-name { text-align: center; font-family: 'Noto Serif KR', serif; font-size: 1.2rem; font-weight: 500; margin-bottom: .2rem; }
+    .hcard-role { text-align: center; font-size: .78rem; color: var(--ink-lt); margin-bottom: 1.5rem; letter-spacing: .04em; }
+    .hcard-divider { border: none; border-top: 1px solid var(--rule); margin-bottom: 1.5rem; }
+    .hcard-item { display: flex; align-items: flex-start; gap: .75rem; margin-bottom: .9rem; }
+    .hcard-icon { font-size: 1rem; margin-top: 1px; flex-shrink: 0; }
+    .hcard-label { font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: .1rem; }
+    .hcard-val { font-size: .85rem; color: var(--ink-mid); }
+    .hcard-tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; }
+    .tag {
+      background: var(--tag-bg); color: var(--accent);
+      font-size: .72rem; padding: 3px 10px;
+      border-radius: 40px; border: 1px solid #c8ddd9;
+      letter-spacing: .04em;
+    }
+
+    /* ─── SECTION BASE ────────────────────────────────── */
+    section { padding: 80px 5vw; }
+    .section-label {
+      font-size: .7rem; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: .6rem;
+    }
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      color: var(--ink);
+      margin-bottom: 1rem;
+    }
+    .section-desc { color: var(--ink-mid); max-width: 540px; margin-bottom: 3rem; font-size: .95rem; }
+
+    /* divider line */
+    .line-divider { border: none; border-top: 1px solid var(--rule); margin: 0; }
+
+    /* ─── EXPERTISE ───────────────────────────────────── */
+    #expertise { background: var(--white); }
+    .expertise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .expertise-card {
+      background: var(--cream);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 1.8rem 1.6rem;
+      transition: box-shadow .2s, transform .2s;
+    }
+    .expertise-card:hover { box-shadow: 0 6px 24px rgba(0,0,0,.08); transform: translateY(-2px); }
+    .exp-icon { font-size: 1.5rem; margin-bottom: 1rem; }
+    .exp-title { font-family: 'Noto Serif KR', serif; font-size: 1rem; font-weight: 500; margin-bottom: .5rem; color: var(--ink); }
+    .exp-desc { font-size: .83rem; color: var(--ink-lt); line-height: 1.75; }
+
+    /* ─── EXPERIENCE ──────────────────────────────────── */
+    #experience { background: var(--cream); }
+    .timeline { position: relative; max-width: 800px; }
+    .timeline::before {
+      content: '';
+      position: absolute; left: 16px; top: 8px; bottom: 8px;
+      width: 1px; background: var(--rule);
+    }
+    .tl-item {
+      display: flex; gap: 2rem;
+      margin-bottom: 2.5rem;
+      position: relative;
+    }
+    .tl-dot {
+      flex-shrink: 0;
+      width: 33px; height: 33px;
+      border-radius: 50%;
+      border: 2px solid var(--accent2);
+      background: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .85rem;
+      z-index: 1;
+      margin-top: 2px;
+    }
+    .tl-body { padding-top: 2px; }
+    .tl-period {
+      font-size: .72rem; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: .3rem;
+    }
+    .tl-org { font-family: 'Noto Serif KR', serif; font-size: 1.05rem; font-weight: 500; margin-bottom: .2rem; }
+    .tl-role { font-size: .83rem; color: var(--ink-lt); margin-bottom: .7rem; }
+    .tl-bullets { list-style: none; }
+    .tl-bullets li {
+      font-size: .85rem; color: var(--ink-mid);
+      padding-left: 1rem; position: relative; margin-bottom: .35rem;
+    }
+    .tl-bullets li::before { content: '—'; position: absolute; left: 0; color: var(--accent2); }
+
+    /* ─── PROJECTS ────────────────────────────────────── */
+    #projects { background: var(--white); }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+    .proj-card {
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--cream);
+      transition: box-shadow .2s, transform .2s;
+      display: flex; flex-direction: column;
+    }
+    .proj-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,.09); transform: translateY(-3px); }
+    .proj-header {
+      background: var(--accent-bg);
+      border-bottom: 1px solid #c8ddd9;
+      padding: 1.2rem 1.5rem;
+      display: flex; align-items: center; gap: .75rem;
+    }
+    .proj-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.4rem;
+      color: var(--accent);
+      opacity: .5;
+      line-height: 1;
+    }
+    .proj-tag { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 500; }
+    .proj-body { padding: 1.4rem 1.5rem; flex: 1; display: flex; flex-direction: column; }
+    .proj-title { font-family: 'Noto Serif KR', serif; font-size: .98rem; font-weight: 500; margin-bottom: .7rem; line-height: 1.55; }
+    .proj-period { font-size: .72rem; color: var(--accent); letter-spacing: .07em; margin-bottom: .9rem; }
+    .proj-bullets { list-style: none; flex: 1; }
+    .proj-bullets li {
+      font-size: .82rem; color: var(--ink-mid); line-height: 1.75;
+      padding-left: .9rem; position: relative; margin-bottom: .3rem;
+    }
+    .proj-bullets li::before { content: '·'; position: absolute; left: 0; color: var(--accent2); font-size: 1.1rem; line-height: 1.5; }
+    .proj-skills { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+
+    /* ─── EDUCATION / CREDENTIALS ─────────────────────── */
+    #education { background: var(--cream); }
+    .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; max-width: 860px; }
+    .edu-card {
+      background: var(--white); border: 1px solid var(--rule);
+      border-radius: 8px; padding: 1.6rem 1.5rem;
+    }
+    .edu-label { font-size: .68rem; letter-spacing: .15em; text-transform: uppercase; color: var(--accent); margin-bottom: .5rem; }
+    .edu-deg { font-family: 'Noto Serif KR', serif; font-size: 1rem; font-weight: 500; margin-bottom: .2rem; }
+    .edu-school { font-size: .85rem; color: var(--ink-mid); margin-bottom: .2rem; }
+    .edu-period { font-size: .78rem; color: var(--ink-lt); }
+
+    .cred-list { display: flex; flex-direction: column; gap: .8rem; max-width: 480px; margin-top: 2.5rem; }
+    .cred-item {
+      display: flex; align-items: center; gap: 1rem;
+      background: var(--white); border: 1px solid var(--rule);
+      border-radius: var(--radius); padding: .9rem 1.2rem;
+    }
+    .cred-icon { font-size: 1.1rem; }
+    .cred-name { font-size: .88rem; color: var(--ink-mid); }
+    .cred-sub { font-size: .75rem; color: var(--ink-lt); }
+    .cred-year { margin-left: auto; font-size: .78rem; color: var(--accent); font-family: 'Lato', sans-serif; }
+
+    /* ─── CONTACT ─────────────────────────────────────── */
+    #contact {
+      background: var(--ink);
+      color: var(--white);
+    }
+    #contact .section-label { color: var(--accent2); }
+    #contact .section-title { color: var(--white); }
+    #contact .section-desc { color: rgba(255,255,255,.6); max-width: 480px; margin-bottom: 2.5rem; }
+
+    .contact-box {
+      display: inline-flex; align-items: center; gap: 1.2rem;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 8px;
+      padding: 1.4rem 2rem;
+    }
+    .contact-icon { font-size: 1.4rem; }
+    .contact-label { font-size: .68rem; letter-spacing: .15em; text-transform: uppercase; color: var(--accent2); margin-bottom: .2rem; }
+    .contact-email { font-family: 'Lato', sans-serif; font-size: 1rem; color: var(--white); text-decoration: none; letter-spacing: .04em; }
+    .contact-email:hover { text-decoration: underline; }
+    .contact-note { margin-top: 1.4rem; font-size: .82rem; color: rgba(255,255,255,.45); max-width: 440px; line-height: 1.8; }
+
+    /* ─── FOOTER ──────────────────────────────────────── */
+    footer {
+      background: var(--ink);
+      color: rgba(255,255,255,.3);
+      text-align: center;
+      padding: 1.5rem 5vw;
+      font-size: .75rem;
+      border-top: 1px solid rgba(255,255,255,.06);
+    }
+
+    /* ─── ANIMATIONS ──────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; } to { opacity: 1; }
+    }
+
+    .reveal {
+      opacity: 0; transform: translateY(22px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ─── RESPONSIVE ──────────────────────────────────── */
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; padding-top: 110px; gap: 3rem; }
+      .hero-visual { order: -1; }
+      .hero-card { max-width: 380px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .edu-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 540px) {
+      .projects-grid { grid-template-columns: 1fr; }
+      .expertise-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAV ─────────────────────────────────────────── -->
+<nav>
+  <a class="nav-name" href="#top">김가현</a>
+  <ul class="nav-links">
+    <li><a href="#expertise">전문분야</a></li>
+    <li><a href="#experience">경력</a></li>
+    <li><a href="#projects">프로젝트</a></li>
+    <li><a href="#education">학력</a></li>
+    <li><a href="#contact">문의</a></li>
+  </ul>
+  <button class="hamburger" id="ham" aria-label="메뉴 열기">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#expertise" onclick="closeMenu()">전문분야</a>
+  <a href="#experience" onclick="closeMenu()">경력</a>
+  <a href="#projects" onclick="closeMenu()">프로젝트</a>
+  <a href="#education" onclick="closeMenu()">학력</a>
+  <a href="#contact" onclick="closeMenu()">문의</a>
+</div>
+
+<!-- ─── HERO ─────────────────────────────────────────── -->
+<section class="hero" id="top">
+  <div class="hero-text">
+    <span class="hero-eyebrow">HRD Researcher · OD Specialist</span>
+    <h1>조직을 읽고<br>사람을 <em>성장</em>시키는<br>HR 연구자</h1>
+    <p class="hero-sub">
+      서울대학교 산업인력개발학과 석사과정으로,<br>
+      피플랩에서 AI 기반 직무분석·조직진단·역량평가 체계 연구를 수행합니다.<br>
+      데이터와 사람 사이를 잇는 실천적 HRD를 추구합니다.
+    </p>
+    <div class="hero-cta-row">
+      <a href="#projects" class="btn btn-primary">주요 프로젝트 보기</a>
+      <a href="#contact" class="btn btn-outline">문의하기</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-card">
+      <div class="profile-img-wrap">
+        <span class="profile-initials">김가현</span>
+      </div>
+      <p class="hcard-name">김 가 현</p>
+      <p class="hcard-role">HRD Researcher &amp; OD Specialist</p>
+      <hr class="hcard-divider" />
+
+      <div class="hcard-item">
+        <span class="hcard-icon">🎓</span>
+        <div>
+          <div class="hcard-label">소속</div>
+          <div class="hcard-val">서울대학교 산업인력개발학과 석사과정</div>
+        </div>
+      </div>
+      <div class="hcard-item">
+        <span class="hcard-icon">🔬</span>
+        <div>
+          <div class="hcard-label">연구실</div>
+          <div class="hcard-val">피플랩 (People Lab) — 이찬 교수 지도</div>
+        </div>
+      </div>
+      <div class="hcard-item">
+        <span class="hcard-icon">✉️</span>
+        <div>
+          <div class="hcard-label">이메일</div>
+          <div class="hcard-val">gahyon77@snu.ac.kr</div>
+        </div>
+      </div>
+
+      <div class="hcard-tags">
+        <span class="tag">HRD</span>
+        <span class="tag">조직개발</span>
+        <span class="tag">AI 직무분석</span>
+        <span class="tag">역량평가</span>
+        <span class="tag">텍스트마이닝</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="line-divider" />
+
+<!-- ─── EXPERTISE ─────────────────────────────────────── -->
+<section id="expertise">
+  <div class="reveal">
+    <p class="section-label">Areas of Expertise</p>
+    <h2 class="section-title">주요 전문 분야</h2>
+    <p class="section-desc">학문적 연구와 현장 프로젝트를 통해 축적한 HRD·조직개발 역량입니다.</p>
+  </div>
+  <div class="expertise-grid">
+    <div class="expertise-card reveal">
+      <div class="exp-icon">🤖</div>
+      <p class="exp-title">AI 기반 직무분석 &amp; 성과관리</p>
+      <p class="exp-desc">AI 도구를 활용한 직무체계 재설계, 인력운영 혁신 연구 및 성과·보상 모델 설계를 수행합니다.</p>
+    </div>
+    <div class="expertise-card reveal">
+      <div class="exp-icon">🏆</div>
+      <p class="exp-title">역량평가 체계 구축</p>
+      <p class="exp-desc">직무역량 기반 HRD·평가체계 구축, Borich 요구도·LFA 분석을 통한 우선순위 교육과정 설계.</p>
+    </div>
+    <div class="expertise-card reveal">
+      <div class="exp-icon">🎓</div>
+      <p class="exp-title">리더십 교육 프로그램 개발</p>
+      <p class="exp-desc">공공기관·금융·제조업 대상 리더십·팔로워십·코칭 프로그램 콘텐츠 개발 및 운영 총괄.</p>
+    </div>
+    <div class="expertise-card reveal">
+      <div class="exp-icon">📊</div>
+      <p class="exp-title">교육 요구분석 &amp; 텍스트마이닝</p>
+      <p class="exp-desc">TF-IDF·Sentence2Vec·LDA·BERTopic 기반 텍스트마이닝으로 교육 니즈를 데이터 기반으로 분석합니다.</p>
+    </div>
+    <div class="expertise-card reveal">
+      <div class="exp-icon">🏢</div>
+      <p class="exp-title">조직진단 &amp; 조직개발</p>
+      <p class="exp-desc">FGI·VoE 분석, Agile 조직 전환을 위한 역할 구조 분석, 경력정체·조직몰입 관계 연구 수행.</p>
+    </div>
+    <div class="expertise-card reveal">
+      <div class="exp-icon">🌐</div>
+      <p class="exp-title">글로벌 역량 강화 프로그램</p>
+      <p class="exp-desc">디자인씽킹 기반 워크숍 퍼실리테이션, 해외 연수 프로그램 기획·운영 및 효과성 분석.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="line-divider" />
+
+<!-- ─── EXPERIENCE ─────────────────────────────────────── -->
+<section id="experience">
+  <div class="reveal">
+    <p class="section-label">Career</p>
+    <h2 class="section-title">주요 경력</h2>
+    <p class="section-desc">연구, 컨설팅, 교육 현장을 아우르는 다양한 실무 경험을 보유하고 있습니다.</p>
+  </div>
+
+  <div class="timeline">
+
+    <div class="tl-item reveal">
+      <div class="tl-dot">🔬</div>
+      <div class="tl-body">
+        <p class="tl-period">2025.09 – 현재</p>
+        <p class="tl-org">서울대학교 피플랩 (People Lab)</p>
+        <p class="tl-role">HR 연구원 · 석사과정 — 지도교수: 이찬 교수</p>
+        <ul class="tl-bullets">
+          <li>AI 기반 직무분석 및 성과관리 컨설팅·조직진단 수행</li>
+          <li>리더십·팔로워십·AI 일하는 방식 교육 콘텐츠 개발</li>
+          <li>역량평가 체계 구축 및 고도화 프로젝트 참여</li>
+          <li>글로벌 역량 강화 프로그램 기획 및 운영</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-dot">🏦</div>
+      <div class="tl-body">
+        <p class="tl-period">2024.02 – 2024.08</p>
+        <p class="tl-org">주택도시보증공사 (HUG)</p>
+        <p class="tl-role">보증이행팀 청년인턴</p>
+        <ul class="tl-bullets">
+          <li>신규 인턴 대상 온보딩 업무 매뉴얼 기획 및 제작</li>
+          <li>팀별 업무 프로세스·실무 정보 체계화 및 콘텐츠 구조 설계</li>
+          <li>신규 구성원 조직 적응 지원을 위한 사용자 중심 콘텐츠 설계</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-dot">🏛️</div>
+      <div class="tl-body">
+        <p class="tl-period">2023.10 – 2024.02</p>
+        <p class="tl-org">한국자산관리공사 (KAMCO)</p>
+        <p class="tl-role">국유재산팀 청년인턴</p>
+        <ul class="tl-bullets">
+          <li>메타버스 기반 온보딩 및 AI 맞춤형 학습경로 기획</li>
+          <li>AI 챗봇 기반 실시간 학습지원 및 업무적응 아이디어 제안 (인턴 중간평가)</li>
+          <li>민원 응대 및 행정지원 과정에서 선제적 문제 해결</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-dot">📚</div>
+      <div class="tl-body">
+        <p class="tl-period">2022.03 – 2023.07</p>
+        <p class="tl-org">경복비즈니스고등학교</p>
+        <p class="tl-role">1학년 역사교사 / 교육기획 및 학습운영</p>
+        <ul class="tl-bullets">
+          <li>학생 맞춤형 학습·진로 지도 및 상담 운영</li>
+          <li>학습자 몰입·참여 중심 교육 콘텐츠 운영</li>
+          <li>교사 연수 프로그램 및 학년 체험활동 기획</li>
+          <li>외부 전문가 연계 최신 교육 트렌드 연수 기획 및 운영</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="line-divider" />
+
+<!-- ─── PROJECTS ───────────────────────────────────────── -->
+<section id="projects">
+  <div class="reveal">
+    <p class="section-label">Featured Projects</p>
+    <h2 class="section-title">주요 프로젝트</h2>
+    <p class="section-desc">현장 중심의 HRD 컨설팅·교육 프로그램 개발 프로젝트 경험입니다.</p>
+  </div>
+
+  <div class="projects-grid">
+
+    <div class="proj-card reveal">
+      <div class="proj-header">
+        <span class="proj-num">01</span>
+        <span class="proj-tag">AI · 직무분석 · 조직진단</span>
+      </div>
+      <div class="proj-body">
+        <p class="proj-period">2026.04 – 진행 중</p>
+        <p class="proj-title">서울대학교 교직원 AI 기반 직무분석 및 성과관리 컨설팅</p>
+        <ul class="proj-bullets">
+          <li>서울대학교 행정조직 대상 직무체계 개편 컨설팅</li>
+          <li>역할·직무 중심 조직 운영체계(성과·보상·육성) 및 인사 운영 모델 설계</li>
+          <li>AI 기반 직무분석 고도화 및 직급·직렬 체계 재설계</li>
+          <li>고위직급자 인터뷰·FGI 기반 조직 VoE 및 변화 수용성 분석</li>
+          <li>총액 인건비 기반 인력 운영 효율화 및 재무 시뮬레이션</li>
+        </ul>
+        <div class="proj-skills">
+          <span class="tag">AI 직무분석</span>
+          <span class="tag">조직진단</span>
+          <span class="tag">FGI</span>
+          <span class="tag">인사데이터</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card reveal">
+      <div class="proj-header">
+        <span class="proj-num">02</span>
+        <span class="proj-tag">역량평가 · HRD · 텍스트마이닝</span>
+      </div>
+      <div class="proj-body">
+        <p class="proj-period">2025.10 – 2026.02</p>
+        <p class="proj-title">포스코 역량평가 체계 구축 및 고도화 프로젝트</p>
+        <ul class="proj-bullets">
+          <li>포스코 협약기업 대상 직무역량 기반 HRD·평가체계 구축</li>
+          <li>제조업 재직자 1,926명 대상 교육 요구분석 및 역량 Gap 분석</li>
+          <li>Borich 요구도·Locus for Focus 기반 우선 교육과정 설계</li>
+          <li>TF-IDF·Sentence2Vec·LDA·BERTopic 텍스트마이닝 분석</li>
+          <li>직무별 교육체계·평가체계·경력개발 로드맵 설계</li>
+        </ul>
+        <div class="proj-skills">
+          <span class="tag">역량평가</span>
+          <span class="tag">텍스트마이닝</span>
+          <span class="tag">Borich</span>
+          <span class="tag">BERTopic</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card reveal">
+      <div class="proj-header">
+        <span class="proj-num">03</span>
+        <span class="proj-tag">글로벌 · 리더십 · 프로그램 운영</span>
+      </div>
+      <div class="proj-body">
+        <p class="proj-period">2025.09 – 2026.02</p>
+        <p class="proj-title">서울대학교 글로벌 역량 강화 실리콘밸리 프로그램</p>
+        <ul class="proj-bullets">
+          <li>첨단융합학부 대상 실리콘밸리 메이저 기업 방문·역량 강화 프로그램 개발</li>
+          <li>200여 명 규모 글로벌 리더십·해외연수 프로그램 기획 및 운영</li>
+          <li>디자인씽킹 기반 문제해결형 워크숍 및 학습 퍼실리테이션</li>
+          <li>사전교육–현장운영–사후평가 기반 교육 운영 프로세스 구축</li>
+          <li>FGI·텍스트마이닝 기반 교육 효과성 분석</li>
+        </ul>
+        <div class="proj-skills">
+          <span class="tag">글로벌 리더십</span>
+          <span class="tag">디자인씽킹</span>
+          <span class="tag">퍼실리테이션</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card reveal">
+      <div class="proj-header">
+        <span class="proj-num">04</span>
+        <span class="proj-tag">공공기관 · 리더십 · 조직개발</span>
+      </div>
+      <div class="proj-body">
+        <p class="proj-period">2025.08</p>
+        <p class="proj-title">경기도 인재개발원 리더십·조직개발 교육 프로그램</p>
+        <ul class="proj-bullets">
+          <li>경기도 인재개발원 글로벌 리더십 프로그램 과정 개발 및 운영 총괄</li>
+          <li>공공기관 핵심인재 대상 리더십 교육 프로그램 운영</li>
+          <li>디자인씽킹 기반 조직문화 개선 워크숍 설계</li>
+          <li>ERRC·페르소나 기반 조직문제 정의 및 협업 아이디어 도출</li>
+          <li>참여형 학습 콘텐츠 및 학습자 경험 설계</li>
+        </ul>
+        <div class="proj-skills">
+          <span class="tag">조직개발</span>
+          <span class="tag">ERRC</span>
+          <span class="tag">워크숍 설계</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="line-divider" />
+
+<!-- ─── EDUCATION ──────────────────────────────────────── -->
+<section id="education">
+  <div class="reveal">
+    <p class="section-label">Education &amp; Credentials</p>
+    <h2 class="section-title">학력 및 자격</h2>
+  </div>
+
+  <div class="edu-grid reveal">
+    <div class="edu-card">
+      <p class="edu-label">석사과정 재학 중</p>
+      <p class="edu-deg">산업인력개발학과 (M.Ed.)</p>
+      <p class="edu-school">서울대학교 — 피플랩 (이찬 교수)</p>
+      <p class="edu-period">2025.09 – 현재</p>
+    </div>
+    <div class="edu-card">
+      <p class="edu-label">학사 졸업</p>
+      <p class="edu-deg">사회과교육과 역사교육전공 (B.Ed.)</p>
+      <p class="edu-school">이화여자대학교</p>
+      <p class="edu-period">2017.03 – 2021.02</p>
+    </div>
+  </div>
+
+  <div class="cred-list reveal" style="margin-top:2.5rem">
+    <div class="cred-item">
+      <span class="cred-icon">📜</span>
+      <div>
+        <p class="cred-name">중등학교 정교사 (2급) — 역사</p>
+        <p class="cred-sub">교원자격증</p>
+      </div>
+      <span class="cred-year">2021.02</span>
+    </div>
+    <div class="cred-item">
+      <span class="cred-icon">📜</span>
+      <div>
+        <p class="cred-name">유치원 정교사 (2급)</p>
+        <p class="cred-sub">교원자격증</p>
+      </div>
+      <span class="cred-year">2021.02</span>
+    </div>
+    <div class="cred-item">
+      <span class="cred-icon">🌐</span>
+      <div>
+        <p class="cred-name">TOEIC 945점 · TOEIC Speaking 170점 (AL)</p>
+        <p class="cred-sub">영어 능력</p>
+      </div>
+      <span class="cred-year">영어</span>
+    </div>
+  </div>
+</section>
+
+<hr class="line-divider" />
+
+<!-- ─── CONTACT ────────────────────────────────────────── -->
+<section id="contact">
+  <div class="reveal">
+    <p class="section-label">Contact</p>
+    <h2 class="section-title">문의하기</h2>
+    <p class="section-desc">연구 협업, HRD 프로젝트, 교육 프로그램 개발 관련 문의는 이메일로 연락해 주세요.</p>
+  </div>
+
+  <div class="contact-box reveal">
+    <span class="contact-icon">✉️</span>
+    <div>
+      <p class="contact-label">이메일</p>
+      <a class="contact-email" href="mailto:gahyon77@snu.ac.kr">gahyon77@snu.ac.kr</a>
+    </div>
+  </div>
+  <p class="contact-note reveal">
+    서울대학교 피플랩 HR 연구원으로서 HRD 컨설팅, 조직개발,<br>
+    교육 프로그램 개발 관련 프로젝트 협업을 환영합니다.
+  </p>
+</section>
+
+<!-- ─── FOOTER ─────────────────────────────────────────── -->
+<footer>
+  <p>© 2025 김가현 — HRD Researcher, Seoul National University People Lab</p>
+</footer>
+
+<!-- ─── SCRIPTS ────────────────────────────────────────── -->
+<script>
+  // Mobile menu
+  const ham = document.getElementById('ham');
+  const mobileMenu = document.getElementById('mobileMenu');
+  ham.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+  function closeMenu() { mobileMenu.classList.remove('open'); }
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  revealEls.forEach((el, i) => {
+    el.style.transitionDelay = `${(i % 4) * 0.07}s`;
+    io.observe(el);
+  });
+
+  // Smooth active nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
+    });
+  }, { passive: true });
+</script>
+</body>
+</html>
